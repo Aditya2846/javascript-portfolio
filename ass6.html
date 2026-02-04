@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <style>
+        /* CSS Section */
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --error: #e74c3c;
+            --bg: #f0f2f5;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        h1 { text-align: center; color: var(--primary); margin-top: 0; }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus { border-color: var(--accent); }
+
+        button {
+            padding: 12px 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover { background: #2980b9; }
+
+        .weather-card {
+            background: linear-gradient(135deg, #6dd5ed, #2193b0);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .hidden { display: none; }
+
+        #status { text-align: center; margin: 10px 0; font-weight: 500; }
+        .error { color: var(--error); }
+        .loading { color: var(--accent); }
+
+        .history {
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .history h3 { font-size: 1rem; color: #7f8c8d; }
+
+        #historyList {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        #historyList li {
+            background: #e9ecef;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #historyList li:hover { background: #dee2e6; }
+
+        #clearBtn {
+            background: none;
+            color: var(--error);
+            font-size: 0.8rem;
+            padding: 0;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Weather App</h1>
+        
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Enter city name...">
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <div id="status"></div>
+
+        <div id="weatherDisplay" class="weather-card hidden">
+            </div>
+
+        <div class="history">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3>Recent Searches</h3>
+                <span id="clearBtn">Clear</span>
+            </div>
+            <ul id="historyList"></ul>
+        </div>
+    </div>
+
+    <script>
+        const MOCK_WEATHER_DATA = {
+            'mumbai': { name: 'Mumbai', sys: { country: 'IN' }, main: { temp: 32, humidity: 75 }, wind: { speed: 5.5 }, weather: [{ description: 'Humid' }] },
+            'delhi': { name: 'Delhi', sys: { country: 'IN' }, main: { temp: 28, humidity: 68 }, wind: { speed: 4.3 }, weather: [{ description: 'Clear' }] },
+            'bangalore': { name: 'Bangalore', sys: { country: 'IN' }, main: { temp: 26, humidity: 65 }, wind: { speed: 3.8 }, weather: [{ description: 'Partly cloudy' }] },
+            'hyderabad': { name: 'Hyderabad', sys: { country: 'IN' }, main: { temp: 29, humidity: 62 }, wind: { speed: 4.1 }, weather: [{ description: 'Sunny' }] },
+            'kolkata': { name: 'Kolkata', sys: { country: 'IN' }, main: { temp: 30, humidity: 72 }, wind: { speed: 4.5 }, weather: [{ description: 'Humid' }] },
+            'pune': { name: 'Pune', sys: { country: 'IN' }, main: { temp: 27, humidity: 58 }, wind: { speed: 3.5 }, weather: [{ description: 'Clear' }] },
+            'chennai': { name: 'Chennai', sys: { country: 'IN' }, main: { temp: 33, humidity: 70 }, wind: { speed: 5.2 }, weather: [{ description: 'Hot & Humid' }] },
+            'jaipur': { name: 'Jaipur', sys: { country: 'IN' }, main: { temp: 25, humidity: 55 }, wind: { speed: 3.2 }, weather: [{ description: 'Clear' }] },
+            'lucknow': { name: 'Lucknow', sys: { country: 'IN' }, main: { temp: 26, humidity: 63 }, wind: { speed: 3.9 }, weather: [{ description: 'Partly cloudy' }] },
+            'ahmedabad': { name: 'Ahmedabad', sys: { country: 'IN' }, main: { temp: 31, humidity: 60 }, wind: { speed: 4.7 }, weather: [{ description: 'Sunny' }] }
+        };
+
+        const API_KEY = ''; 
+        const cityInput = document.getElementById('cityInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const weatherDisplay = document.getElementById('weatherDisplay');
+        const status = document.getElementById('status');
+        const historyList = document.getElementById('historyList');
+        const clearBtn = document.getElementById('clearBtn');
+
+        window.onload = renderHistory;
+
+        searchBtn.addEventListener('click', () => {
+            const city = cityInput.value.trim();
+            if (city) fetchWeather(city);
+        });
+
+        cityInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') fetchWeather(cityInput.value.trim());
+        });
+
+        async function fetchWeather(city) {
+            if (!city) return;
+
+            status.innerHTML = '<p class="loading">Searching...</p>';
+            weatherDisplay.classList.add('hidden');
+
+            try {
+                let data;
+                
+                const cityLower = city.toLowerCase();
+                if (MOCK_WEATHER_DATA[cityLower]) {
+                    data = MOCK_WEATHER_DATA[cityLower];
+                } else if (API_KEY) {
+                    const response = await fetch(
+                        `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${API_KEY}`
+                    );
+                    if (!response.ok) throw new Error('City not found!');
+                    data = await response.json();
+                } else {
+                    throw new Error('City not found! Try: Mumbai, Delhi, Bangalore, Hyderabad, Kolkata, Pune, Chennai, Jaipur, Lucknow, Ahmedabad');
+                }
+                
+                showWeather(data);
+                saveToLocal(data.name);
+                status.innerHTML = '';
+            } catch (err) {
+                status.innerHTML = `<p class="error">${err.message}</p>`;
+            }
+        }
+
+        function showWeather(data) {
+            weatherDisplay.classList.remove('hidden');
+            weatherDisplay.innerHTML = `
+                <h2 style="margin: 0;">${data.name}, ${data.sys.country}</h2>
+                <div style="font-size: 3rem; font-weight: bold; margin: 10px 0;">
+                    ${Math.round(data.main.temp)}°C
+                </div>
+                <p style="text-transform: capitalize; margin: 5px 0;">${data.weather[0].description}</p>
+                <div style="display: flex; justify-content: space-around; margin-top: 15px; font-size: 0.9rem;">
+                    <span>Humidity: ${data.main.humidity}%</span>
+                    <span>Wind: ${data.wind.speed} m/s</span>
+                </div>
+            `;
+        }
+
+        function saveToLocal(city) {
+            let searches = JSON.parse(localStorage.getItem('recentWeather')) || [];
+            if (!searches.includes(city)) {
+                searches.unshift(city); 
+                searches = searches.slice(0, 6); 
+                localStorage.setItem('recentWeather', JSON.stringify(searches));
+                renderHistory();
+            }
+        }
+
+        function renderHistory() {
+            const searches = JSON.parse(localStorage.getItem('recentWeather')) || [];
+            historyList.innerHTML = searches
+                .map(city => `<li>${city}</li>`)
+                .join('');
+
+            document.querySelectorAll('#historyList li').forEach(li => {
+                li.onclick = () => fetchWeather(li.textContent);
+            });
+        }
+
+        clearBtn.onclick = () => {
+            localStorage.removeItem('recentWeather');
+            renderHistory();
+        };
+    </script>
+</body>
+</html>

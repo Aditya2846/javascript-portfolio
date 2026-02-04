@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .container {
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        input[type="submit"] {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        } 
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Select Your Favorite Programming Languages</h2>
+        <form>
+            <label for="C++">C++:</label>
+            <input type="checkbox" id="C++" name="C++" value="C++"><br><br>
+            <label for="Python">Python:</label>
+            <input type="checkbox" id="Python" name="Python" value="Python"><br><br>
+            <label for="Java">Java:</label>
+            <input type="checkbox" id="Java" name="Java" value="Java"><br><br>
+            <input type="submit" value="Submit">
+        </form>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const selectedLanguages = [];
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    selectedLanguages.push(checkbox.value);
+                }
+            });
+
+            alert('You selected: ' + selectedLanguages.join(', '));
+            document.getElementById('result').innerHTML = 'You selected: ' + selectedLanguages.join(', ');
+        });
+    </script>
+</body>
+</html>

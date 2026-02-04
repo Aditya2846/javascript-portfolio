@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .container {
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+    </style>
+    
+</head>
+<body>
+    <div class="container">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name"><br><br>
+
+        <button type="submit">Submit</button>
+    </div>
+
+    <div id="namesList" class="container">
+        <h3>Stored Names:</h3>
+        <ul id="namesUl"></ul>
+    </div>
+
+    <script>
+        function displayNames() {
+            const namesUl = document.getElementById('namesUl');
+            namesUl.innerHTML = ''; 
+            const names = JSON.parse(localStorage.getItem('names')) || []; 
+            names.forEach(name => {
+                const li = document.createElement('li'); 
+                li.textContent = name;
+                namesUl.appendChild(li);
+            });
+        }
+
+        function handleSubmit() {
+            const nameInput = document.getElementById('name');
+            const name = nameInput.value.trim(); 
+            if (name) { 
+                const names = JSON.parse(localStorage.getItem('names')) || []; 
+                names.push(name); 
+                localStorage.setItem('names', JSON.stringify(names)); 
+                nameInput.value = '';
+                displayNames();
+            } else {
+                alert('Please enter a name.'); 
+            }
+        }
+
+        const submitButton = document.querySelector('button[type="submit"]');
+        submitButton.addEventListener('click', handleSubmit);
+
+        displayNames();
+    </script>
+</body>
+</html>

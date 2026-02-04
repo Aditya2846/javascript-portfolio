@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Boxes</title>
+
+<style>
+    .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        gap: 15px;
+    }
+
+    .box {
+        width: 100px;
+        height: 100px;
+        background-color: white;   
+        color: black;
+        text-align: center;
+        line-height: 100px;
+        border-radius: 50%;
+        box-shadow: black 2px 2px 5px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.5s;          
+    }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="box" onclick="showColors()">Green</div>
+    <div class="box" onclick="showColors()">Red</div>
+    <div class="box" onclick="showColors()">Black</div>
+    <div class="box" onclick="showColors()">Grey</div>
+
+    <button onclick="resetColors()">Reset Colors</button>
+
+</div>
+
+
+<script>
+
+function showColors() {
+
+    let boxes = document.querySelectorAll(".box");
+
+    let colors = ["green", "red", "black", "grey"];
+
+    boxes.forEach(function(box, index) {
+
+        box.style.backgroundColor = colors[index];
+        box.style.color = "white";
+
+    });
+}
+
+function resetColors() {
+
+    let boxes = document.querySelectorAll(".box");
+
+    boxes.forEach(function(box) {
+
+        box.style.backgroundColor = "white";
+        box.style.color = "black";
+
+    });
+}   
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Power Calculator</title>
+
+<style>
+.container {
+    width: 320px;
+    background: white;
+    padding: 20px;
+    margin: 80px auto;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 0 10px gray;
+}
+
+input {
+    width: 90%;
+    padding: 8px;
+    margin: 6px 0;
+}
+
+button {
+    padding: 8px 15px;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.display {
+    margin-top: 15px;
+    background: #e8f0fe;
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h3>Auto Power Calculator</h3>
+
+<input type="number" id="n1" placeholder="Enter number (Power 1)">
+<input type="number" id="n2" placeholder="Enter number (Power 2)">
+<input type="number" id="n3" placeholder="Enter number (Power 3)">
+<input type="number" id="n4" placeholder="Enter number (Power 4)">
+
+<button onclick="calculate()">Calculate</button>
+
+<div class="display" id="result"></div>
+
+</div>
+
+
+<script>
+
+function calculate(){
+
+    let nums = [
+        Number(document.getElementById("n1").value),
+        Number(document.getElementById("n2").value),
+        Number(document.getElementById("n3").value),
+        Number(document.getElementById("n4").value)
+    ];
+
+    let output = "";
+
+    for(let i = 0; i < nums.length; i++){
+
+        if(isNaN(nums[i])){
+            alert("Fill all fields");
+            return;
+        }
+
+        let power = i + 1;   
+        let result = Math.pow(nums[i], power);
+
+        output += `
+            ${nums[i]}<sup>${power}</sup> = ${result} <br>
+        `;
+    }
+
+    document.getElementById("result").innerHTML = output;
+}
+
+</script>
+
+</body>
+</html>

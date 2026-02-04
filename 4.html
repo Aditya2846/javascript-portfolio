@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voting Machine</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            gap: 20px;
+        }
+        .voting-machine {
+            background-color: hsl(0, 100%, 99%);
+            color: black;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+        .party-button {
+            padding: 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-size: 18px;
+            font-weight: bold;
+            border: 2px solid transparent;
+        }
+        .party-button:hover {
+            transform: scale(1.05);
+        }
+        #bjp {
+            background-color: #FF9933;
+            color: #000080; 
+        }
+        #cong {
+            background-color: #0000FF; 
+            color: white;
+        }
+        #aap {
+            background-color: #00FF00; 
+            color: black;
+        }
+        .counters {
+            display: flex;
+            justify-content: space-around;
+        }
+        .counter {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="voting-machine">
+        <h1>Voting Machine</h1>
+        <div class="party-div">
+            <button id="bjp">BJP</button>
+            <div class="counter">BJP: <span id="bjp-count">0</span></div>
+        </div>
+    </div>
+    <div class="voting-machine">
+        <h1>Voting Machine</h1>
+        <div class="party-div">
+            <button id="cong">Cong</button>
+            <div class="counter">Cong: <span id="cong-count">0</span></div>
+        </div>
+    </div>
+    <div class="voting-machine">
+        <h1>Voting Machine</h1>
+        <div class="party-div">
+            <button id="aap">AAP</button>
+            <div class="counter">AAP: <span id="aap-count">0</span></div>
+        </div>
+    </div>
+
+    <script>
+        let bjpVotes = 0;
+        let congVotes = 0;
+        let aapVotes = 0;
+
+        document.getElementById('bjp').addEventListener('click', function() {
+            bjpVotes++;
+            document.getElementById('bjp-count').textContent = bjpVotes;
+        });
+
+        document.getElementById('cong').addEventListener('click', function() {
+            congVotes++;
+            document.getElementById('cong-count').textContent = congVotes;
+        });
+
+        document.getElementById('aap').addEventListener('click', function() {
+            aapVotes++;
+            document.getElementById('aap-count').textContent = aapVotes;
+        });
+    </script>
+</body>
+</html>

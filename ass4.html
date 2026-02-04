@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Task Manager</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; 
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.container {
+    background: white;
+    width: 450px; 
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+input, select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box; 
+}
+
+button.add-btn {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+button.add-btn:hover {
+    background: #5a6fd6;
+}
+
+.task-section {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.section-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    padding-bottom: 5px;
+    border-bottom: 2px solid #ddd;
+}
+
+.high-title { color: #d9534f; border-color: #d9534f; }
+.medium-title { color: #f0ad4e; border-color: #f0ad4e; }
+.low-title { color: #5bc0de; border-color: #5bc0de; }
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #f9f9f9;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid #ccc;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.high-task li { border-left-color: #d9534f; }
+.medium-task li { border-left-color: #f0ad4e; }
+.low-task li { border-left-color: #5bc0de; }
+
+.task-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    width: 65%;
+}
+
+.task-date {
+    font-size: 11px;
+    color: #888;
+    margin-top: 3px;
+}
+
+.completed .task-text {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.task-btns {
+    display: flex;
+    gap: 5px;
+}
+
+.task-btns button {
+    border: none;
+    padding: 5px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    color: white;
+    font-size: 12px;
+}
+
+.done-btn { background: #28a745; }
+.delete-btn { background: #dc3545; }
+
+.done-btn:hover { background: #218838; }
+.delete-btn:hover { background: #c82333; }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>📋 Personal Task Manager</h2>
+
+    <div class="input-group">
+        <input type="text" id="taskInput" placeholder="Enter task details...">
+        
+        <select id="priorityInput">
+            <option value="High">🔥 High Priority</option>
+            <option value="Medium" selected>⚡ Medium Priority</option>
+            <option value="Low">☕ Low Priority</option>
+        </select>
+
+        <input type="date" id="dateInput">
+
+        <button class="add-btn" onclick="addTask()">Add Task</button>
+    </div>
+
+    <div class="task-section">
+        <div class="section-title high-title">HIGH PRIORITY</div>
+        <ul id="highList" class="high-task"></ul>
+    </div>
+
+    <div class="task-section">
+        <div class="section-title medium-title">MEDIUM PRIORITY</div>
+        <ul id="mediumList" class="medium-task"></ul>
+    </div>
+
+    <div class="task-section">
+        <div class="section-title low-title">LOW PRIORITY</div>
+        <ul id="lowList" class="low-task"></ul>
+    </div>
+
+    <p style="font-size:12px;color:gray; margin-top:20px;">Stay Productive 🚀</p>
+
+</div>
+
+<script>
+
+function addTask() {
+    let taskText = document.getElementById("taskInput").value.trim();
+    let priority = document.getElementById("priorityInput").value;
+    let dateVal = document.getElementById("dateInput").value;
+
+    if(taskText === ""){
+        alert("Please enter a task name!");
+        return;
+    }
+    if(dateVal === ""){
+        alert("Please select a due date!");
+        return;
+    }
+
+    let li = document.createElement("li");
+
+    let infoDiv = document.createElement("div");
+    infoDiv.classList.add("task-info");
+
+    let textSpan = document.createElement("span");
+    textSpan.classList.add("task-text");
+    textSpan.innerText = taskText;
+
+    let dateSpan = document.createElement("span");
+    dateSpan.classList.add("task-date");
+    dateSpan.innerText = "📅 Due: " + dateVal;
+
+    infoDiv.appendChild(textSpan);
+    infoDiv.appendChild(dateSpan);
+
+    let btnDiv = document.createElement("div");
+    btnDiv.classList.add("task-btns");
+
+    let doneBtn = document.createElement("button");
+    doneBtn.innerText = "✔";
+    doneBtn.classList.add("done-btn");
+    doneBtn.onclick = function(){
+        li.classList.toggle("completed");
+    }
+
+    let delBtn = document.createElement("button");
+    delBtn.innerText = "✖";
+    delBtn.classList.add("delete-btn");
+    delBtn.onclick = function(){
+        li.remove();
+    }
+
+    btnDiv.appendChild(doneBtn);
+    btnDiv.appendChild(delBtn);
+
+    li.appendChild(infoDiv);
+    li.appendChild(btnDiv);
+
+    if(priority === "High") {
+        document.getElementById("highList").appendChild(li);
+    } else if(priority === "Medium") {
+        document.getElementById("mediumList").appendChild(li);
+    } else {
+        document.getElementById("lowList").appendChild(li);
+    }
+
+    document.getElementById("taskInput").value = "";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        .container {
+            width: 300px;
+            background: white;
+            padding: 20px;
+            margin: 100px auto;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .display {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: #e8f0fe;
+            border-radius: 5px;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            font-size: 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .deposit {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .nil {
+            background: #f44336;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="display">
+            Balance: ₹ <span id="balance">0</span>
+        </div>
+
+        <input type="number" id="amount" placeholder="Enter amount">
+
+        <div>
+            <button class="deposit" onclick="deposit()">Deposit</button>
+            <button class="nil" onclick="reset()">Nil</button>
+        </div>
+
+    </div>
+
+    <script>
+
+        let total = 10;
+
+        function deposit() {
+
+            let value = document.getElementById("amount").value;
+
+            if (value === "" || value <= 0) {
+                alert("Please enter a valid amount");
+                return;
+            }
+
+            total += Number(value);
+
+            document.getElementById("balance").innerText = total;
+
+            document.getElementById("amount").value = "";
+        }
+
+        function reset() {
+
+            total = 10;
+
+            document.getElementById("balance").innerText = total;
+
+        }
+
+    </script>
+
+</body>
+</html>

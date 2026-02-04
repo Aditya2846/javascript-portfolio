@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Search</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        input {
+            width: 300px;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .user {
+            background: white;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 0 5px gray;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Flipkart Style Search</h2>
+
+<button onclick="getUsers()">Load Users</button>
+<br><br>
+
+<input
+    type="text"
+    id="search"
+    placeholder="Search Name, Email, Phone..."
+    oninput="filterUsers()"
+/>
+
+<div id="result"></div>
+
+<script>
+
+    let usersData = [];
+
+    function getUsers() {
+
+        fetch("https://jsonplaceholder.typicode.com/users")
+
+            .then(res => res.json())
+
+            .then(data => {
+
+                usersData = data;
+
+                displayUsers(usersData);
+
+            });
+    }
+
+    function displayUsers(users) {
+
+        let output = "";
+
+        users.forEach(user => {
+
+            output += `
+                <div class="user">
+                    <b>${user.name}</b><br>
+                    Email: ${user.email}<br>
+                    Phone: ${user.phone}
+                </div>
+            `;
+        });
+
+        document.getElementById("result").innerHTML = output;
+    }
+
+
+    function filterUsers() {
+
+        let value = document.getElementById("search").value
+                        .toLowerCase()
+                        .trim();
+
+
+        let filtered = usersData.filter(user =>
+
+            user.name.toLowerCase().includes(value) ||
+            user.email.toLowerCase().includes(value) ||
+            user.phone.toLowerCase().includes(value)
+
+        );
+
+        displayUsers(filtered);
+
+    }
+
+</script>
+
+</body>
+</html>
